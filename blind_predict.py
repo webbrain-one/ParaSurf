@@ -67,6 +67,8 @@ nn = Network(model_weights, gridSize=CFG_blind_pred['Grid_size'], feature_channe
 # Make prediction
 lig_scores = nn.get_lig_scores(prot, batch_size=CFG_blind_pred['batch_size'], add_forcefields=True, add_atom_radius_features=CFG_blind_pred['add_atoms_radius_ff_features'])
 lig_scores_only_receptor_atoms = np.array([lig_scores[i] for i in only_receptor_atoms_indexes])
+# Pad with a dummy score at index 0 to handle 1-based indexing in downstream functions
+lig_scores_only_receptor_atoms = np.vstack(([0], lig_scores_only_receptor_atoms))
 
 # Extract residues and residues_best from receptor_info
 residues, residues_best = receptor_info(receptor, lig_scores_only_receptor_atoms)

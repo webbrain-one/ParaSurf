@@ -75,6 +75,8 @@ def process_antibody(receptor_path, model_weights, mesh_dense, cfg):
 
     # 6) Filter scores for chain A only
     lig_scores_A = np.array([lig_scores[i] for i in only_receptor_idxs])
+# Pad with a dummy score at index 0 to handle 1-based indexing in downstream functions
+    lig_scores_A = np.vstack(([0], lig_scores_A))
 
     # 7) Map to residues
     residues, residues_best = receptor_info(receptor_path, lig_scores_A)
